@@ -14,9 +14,10 @@
 }
 .daily_text h2 {
   background-color: var(--color-headline-bg);
-  color: var(--color-text-inverted);
+  color: white;
   padding: calc(1.1rem / 1.5) 0 calc(1.1rem / 2) 1rem;
   margin: 0 0 0.5rem 0;
+  font-family: "Bangers", system-ui;
 }
 .daily_text p {
   padding-right: 2rem;
@@ -24,7 +25,6 @@
 }
 .daily_text .cta_btn {
   justify-self: left;
-  width: 80%;
 }
 .daily_img {
   width: 100%;
@@ -74,20 +74,57 @@
 .cta_btn {
   display: inline-block;
   padding: 0.4rem 1rem;
-  background-color: var(--color-cta-card-bg);
-  color: var(--color-text-inverted);
+  background-color: white;
+  color: red;
   text-decoration: none;
   width: max-content;
   border-radius: var(--border-radius);
 }
 .news_card .cta_btn {
-  background-color: var(--color-cta-newscard-bg);
+  background-color: white;
 }
 .news_card:nth-of-type(2n) .cta_btn {
-  background-color: var(--color-cta-newscard-bg-inverted);
-  color: var(--color-text);
+  background-color: white;
+  color: red;
 }
 .cta_btn:after {
   content: "\2192";
   margin-left: 1rem;
+}
+
+/***** popup ******/
+
+[popover] {
+  padding: 1rem;
+  max-height: 90vh;
+  max-width: 50ch;
+  width: 90vw;
+  margin-inline: auto;
+}
+
+[popover] {
+  opacity: 0;
+  rotate: 360deg;
+  transition: 0.5s allow-discrete;
+}
+
+:popover-open {
+  opacity: 1;
+  rotate: none;
+  @starting-style {
+    opacity: 0;
+    rotate: -360deg;
+  }
+}
+
+#news_popper {
+  background-color: rgb(223, 192, 170);
+}
+
+#news_popper2 {
+  background-color: rgb(223, 192, 170);
+}
+
+#news_popper3 {
+  background-color: rgb(223, 192, 170);
 }
